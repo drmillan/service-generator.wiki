@@ -21,10 +21,10 @@
 * Logic y BaseLogic
 * Tasks
 
-### Hooks
+### Hooks (Filtros)
 
 * Configuración por defecto
-* Añadir hooks específicos por servicio
+* Añadir filtros específicos por servicio
 
 ### Avanzado
 
