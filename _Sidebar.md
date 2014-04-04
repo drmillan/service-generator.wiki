@@ -6,7 +6,7 @@
 ### Usando el generador
 
 * [Instalación del entorno](https://github.com/mobivery/service-generator/wiki/Instalaci%C3%B3n-de-entorno)
-* Ejecución en la línea de comandos
+* [Ejecución en la línea de comandos](https://github.com/mobivery/service-generator/wiki/Ejecuci%C3%B3n-en-la-l%C3%ADnea-de-comandos)
 
 ### Definición de servicios
 
