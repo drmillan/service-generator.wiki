@@ -3,6 +3,7 @@
 Bastará con un simple `rake generate:ws` para generar la versión más actualizada. 
 
 El Rakefile buscará el archivo en los siguientes lugares (por orden):
+
 1. El directorio raíz donde está el Rakefile.
 2. Dentro del repositorio [service-definitions](https://github.com/mobivery/service-definitions).
 
