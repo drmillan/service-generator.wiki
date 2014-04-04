@@ -28,5 +28,6 @@
 
 ### Avanzado
 
+* Activar logging
 * Cacheado de respuestas
 * HTTPS y certificados
