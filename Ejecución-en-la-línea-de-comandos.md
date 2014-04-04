@@ -1,4 +1,4 @@
-# Proyectos generados
+## Proyectos generados
 
 Bastará con un simple `rake generate:ws` para generar la versión más actualizada. 
 
@@ -9,9 +9,9 @@ El Rakefile buscará el archivo en los siguientes lugares (por orden):
 
 Lo normal será tenerlo en el repositorio, pero para proyectos personales o iteraciones rápidas es recomendable el primer caso.
 
-# Ejecución directa
+## Ejecución directa
 
-## Listado de parámetros
+### Listado de parámetros
 
 | Parámetro                | Plataforma    | Requerido?   | 
 | ------------------------ |:-------------:| ------------:| 
@@ -24,7 +24,7 @@ Lo normal será tenerlo en el repositorio, pero para proyectos personales o iter
 | -aOutput */mi/android*   | Android       | Sí (Android) | 
 | -staticPackage *mi.cosa* | Android       | No (Android) | 
 
-## Parámetros
+### Parámetros
 
 ### `-f /mi/ruta/mi_proyecto.xml`
 
