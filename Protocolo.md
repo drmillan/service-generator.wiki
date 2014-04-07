@@ -1,12 +1,10 @@
+* [Message](#Message)
+* [Type](#Type)
+* [Field](#Field)
+
 ## Protocol
 
 Todo el contenido de dentro de una definición de servicios se integra dentro del tag `<protocol>`. Por convenio, se pone siempre el array de mensajes `<messages>` y después el array de tipos complejos `<types>`.
-
-Tags importantes:
-
-* [Message](#Message), con su [Url](#Url), [Request](#Request) y [Response](#Response)
-* [Type](#Type)
-* [Field](#Field)
 
 El esqueleto de una definición de servicios es el siguiente.
 
