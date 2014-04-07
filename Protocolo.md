@@ -119,7 +119,7 @@ Si no se encuentran los parámetros en ese nivel, se consultan entre las propied
 
 ### Request
 
-Un tipo especial, que se pasará al servicio. Dentro del tag, se inyectan objetos Field que definen los distintos parámetros que se le pasan al servicio.
+Un tipo especial, que se pasará al servicio. Dentro del tag, se inyectan objetos [Field](#field) que definen los distintos parámetros que se le pasan al servicio.
 
 Ejemplo:
 ```xml
@@ -135,7 +135,7 @@ Nombre del DTO en el código generado
 
 #### typeRef
 
-True si este DTO no debe ser generado por ser definido en el bloque de types
+True si este DTO no debe ser generado por ser definido en el bloque de [types](#type).
 
 ### Response
 
@@ -154,7 +154,7 @@ Nombre del DTO en el código generado.
 
 #### typeRef
 
-True si este DTO no debe ser generado por ser definido en el bloque de types.
+True si este DTO no debe ser generado por ser definido en el bloque de [types](#type).
 
 ## Type
 
