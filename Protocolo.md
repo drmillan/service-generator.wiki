@@ -4,9 +4,9 @@ Todo el contenido de dentro de una definición de servicios se integra dentro de
 
 Tags importantes:
 
-* [Message](#message), con su Url, Request y Response
-* [Type](#type)
-* [Field](#field)
+* [Message](#Message), con su [Url](#Url), [Request](#Request) y [Response](#Response)
+* [Type](#Type)
+* [Field](#Field)
 
 El esqueleto de una definición de servicios es el siguiente.
 
@@ -39,7 +39,7 @@ El esqueleto de una definición de servicios es el siguiente.
     </protocol>
 ```
 
-## <a name="message"></a>Message 
+## Message 
 
 Se encapsulan dentro del array `<messages>`.
 El esqueleto básico de un objeto Message es el siguiente:
@@ -158,11 +158,25 @@ Nombre del DTO en el código generado.
 
 True si este DTO no debe ser generado por ser definido en el bloque de types.
 
-## <a name="type"></a>Type
+## Type
 
-Se encapsulan dentro del array `<types>`.
+Se encapsulan dentro del array `<types>`. 
 
-## <a name="field"></a>Field
+Ejemplo:
+
+```xml
+<type name="GasolinePriceDTO">
+  <field name="gasID" serviceName="gasID" type="string" description="ID de la gasolina"/>
+  <field name="price" serviceName="price" type="double" description="Precio de la gasolina"/>
+  <field name="updateDate" serviceName="updateDate" type="string" description="Fecha (dd/mm/aaaa) de la ultima vez que se actualizo el precio de esta gasolina desde la web del ministerio"/>
+</type>
+```
+
+#### name
+
+Nombre del tipo (Es el nombre que tendrá el DTO generado).
+
+## Field
 
 Campo que define cada elemento de los tipos, las peticiones o las respuestas al servidor. 
 
