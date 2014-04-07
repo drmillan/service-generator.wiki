@@ -149,8 +149,38 @@ El tipo raíz que devuelve el servicio.
 
 #### type
 
-Nombre del DTO en el código generado
+Nombre del DTO en el código generado.
 
 #### typeRef
 
-True si este DTO no debe ser generado por ser definido en el bloque de types
+True si este DTO no debe ser generado por ser definido en el bloque de types.
+
+### Field
+
+Campo que define cada elemento de los tipos, las peticiones o las respuestas al servidor. 
+
+Ejemplo:
+
+```xml
+  <field name="gasStations" serviceName="gas_stations" type="GasStationDTO*" description="Gasolineras cercanas a la posicion enviada"/>
+  <field name="statusCode" serviceName="status_code" type="int" description="Codigo de estado"/>
+```
+
+#### name
+ 
+Nombre del campo (Nombre de la propiedad en el DTO generado)
+
+##### serviceName
+
+Nombre del campo en el servicio (Nombre de la propiedad en el DTO generado)
+
+##### type
+
+Tipo del campo, los tipos pueden ser :<br>
+- básicos: int, String, long, float, double, boolean, file (sólo válido en requests, usado para envíos de archivos multipart)
+- compuestos: nombres de tipos definidos en Types.
+- Arrays: se utiliza el nombre del tipo (base o compuesto) seguido de `*`.
+
+##### description [Opcional] 
+
+Comentario que tendrá el campo en código fuente o en la documentación.
