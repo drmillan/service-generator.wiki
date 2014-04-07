@@ -10,8 +10,7 @@
 
 ### Definición de servicios
 
-* [Mensajes, Requests y Responses](https://github.com/mobivery/service-generator/wiki/Mensajes,-Requests-y-Responses)
-* [Tipos](https://github.com/mobivery/service-generator/wiki/Tipos)
+* [Protocolo](https://github.com/mobivery/service-generator/wiki/Protocolo)
 * [XML de ejemplo](https://github.com/mobivery/service-generator/wiki/XML-de-ejemplo)
 
 ### Código generado
