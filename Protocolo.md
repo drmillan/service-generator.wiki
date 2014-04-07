@@ -100,6 +100,14 @@ Tipo del mensaje. Valores posibles: Put, Get, Post, Delete, PostJSON, PutJSON
 
 La url del entrypoint rest. Se encapsula en un mensaje `<urlAddress>`.
 
+Ejemplo:
+
+```xml
+<urlPattern>
+  <url address="${kGasAllServerUrl}/stations/getNearGasStations" />
+</urlPattern>
+```
+
 #### address
 
 La dirección con la que se accede al servicio.
@@ -110,10 +118,23 @@ Si no se encuentran los parámetros en ese nivel, se consultan entre las propied
 
 ### Request
 
+Un tipo especial, que se pasará como parámetro al servicio.
+
+Ejemplo:
+```xml
+<request type="NearGasStationsRequestDTO">
+  <field name="latitude" serviceName="latitude" type="double" description="Latitud de la posicion sobre la que mostrar gasolineras" />
+  <field name="longitude" serviceName="longitude" type="double" description="Longitud de la posicion sobre la que mostrar gasolineras" />
+  <field name="gasStationToShow" serviceName="gasStationToShow" type="string" description="Opcion que indica cuantas gasolineras debe devolver el servicio" />        
+  <field name="networksID" serviceName="networksID" type="string*" description="Array de IDs de redes de gasolineras filtradas que no se deben devolver" />
+  <field name="favoritesID" serviceName="favoritesID" type="string*" description="Array de IDs de las gasolineras favoritas a devolver actualziadas junto con el resto. Independientemente de cualquier otro criterio (filtros, numero de gasolineras, etc)" />
+</request>
+```
+
 #### name
 
 Nombre del DTO en el código generado
 
-##### typeRef
+#### typeRef
 
 True si este DTO no debe ser generado por ser definido en el bloque de types
