@@ -29,3 +29,32 @@ new GetNodesLinesTask(this).execute(request, new TaskListener<GetNodesLinesReque
 ```
 
 ## iOS
+
+```objective-c
+GetStopsFromStopRequestDTO *stopRequest = [GetStopsFromStopRequestDTO new];
+stopRequest.idStop=self.stopId;
+stopRequest.radius=[NSNumber numberWithInt:0];
+[GetStopsFromStopTask getStopsFromStopTaskForRequest:stopRequest completed:^(NSInteger statusCode, GetStopsFromStopResponseDTO *response) {
+  // Find the stop info for this stop
+  
+  if (response.stops.count > 0) {
+    
+    self.stop = response.stops[0];
+    
+    self.address=self.stop.name;
+    [self.tableView reloadData];
+    
+    CLLocationCoordinate2D coord=CLLocationCoordinate2DMake([self.stop.latitude floatValue], [self.stop.longitude floatValue]);
+    [self.mapView setRegion:MKCoordinateRegionMake(coord,MKCoordinateSpanMake(0.002,0.002))];
+    SPMapAnnotation *annotation = [SPMapAnnotation new];
+    annotation.coordinate=coord;
+    [self.mapView addAnnotation:annotation];
+    
+  }
+  
+} error:^(NSError *error) {
+  [CSNotificationView showInViewController:self
+  style:CSNotificationViewStyleError
+  message:kLocaleCommonServiceError];
+}];
+```
