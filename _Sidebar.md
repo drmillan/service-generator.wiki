@@ -15,19 +15,19 @@
 
 ### Código generado
 
-* Cómo hacer llamadas a servicios
-* DAO, DTO y BaseDTO
-* Logic y BaseLogic
-* Tasks
+* [Cómo hacer llamadas a servicios](https://github.com/mobivery/service-generator/wiki/C%C3%B3mo-hacer-llamadas-a-servicios)
+* [DAO, DTO y BaseDTO](https://github.com/mobivery/service-generator/wiki/DAO,-DTO-y-BaseDTO)
+* [Logic y BaseLogic](https://github.com/mobivery/service-generator/wiki/Logic-y-BaseLogic)
+* [Tasks](https://github.com/mobivery/service-generator/wiki/Tasks)
 
 ### Hooks (Filtros)
 
-* Configuración por defecto
-* Añadir filtros específicos por servicio
+* [Configuración por defecto]()
+* [Añadir filtros específicos por servicio]()
 
 ### Avanzado
 
-* Activar logging
-* Cacheado de respuestas
-* HTTPS y certificados
-* Cargar JSON locales
+* [Activar logging]()
+* [Cacheado de respuestas]()
+* [HTTPS y certificados]()
+* [Cargar JSON locales]()
