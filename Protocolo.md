@@ -2,6 +2,12 @@
 
 Todo el contenido de dentro de una definición de servicios se integra dentro del tag `<protocol>`. Por convenio, se pone siempre el array de mensajes `<messages>` y después el array de tipos complejos `<types>`.
 
+Tags importantes:
+
+* [Message](#message), con su Url, Request y Response
+* [Type](#type)
+* [Field](#field)
+
 El esqueleto de una definición de servicios es el siguiente.
 
 ```xml
@@ -33,12 +39,9 @@ El esqueleto de una definición de servicios es el siguiente.
     </protocol>
 ```
 
-## Messages
+## <a name="message"></a>Message 
 
-Definido en `<messages>`, se trata de un array de objetos `<message>`. No tiene atributos extra. 
-
-## Message 
-
+Se encapsulan dentro del array `<messages>`.
 El esqueleto básico de un objeto Message es el siguiente:
 
 ```xml
@@ -155,7 +158,11 @@ Nombre del DTO en el código generado.
 
 True si este DTO no debe ser generado por ser definido en el bloque de types.
 
-### Field
+## <a name="type"></a>Type
+
+Se encapsulan dentro del array `<types>`.
+
+## <a name="field"></a>Field
 
 Campo que define cada elemento de los tipos, las peticiones o las respuestas al servidor. 
 
@@ -170,17 +177,17 @@ Ejemplo:
  
 Nombre del campo (Nombre de la propiedad en el DTO generado)
 
-##### serviceName
+#### serviceName
 
 Nombre del campo en el servicio (Nombre de la propiedad en el DTO generado)
 
-##### type
+#### type
 
 Tipo del campo, los tipos pueden ser :<br>
 - básicos: int, String, long, float, double, boolean, file (sólo válido en requests, usado para envíos de archivos multipart)
 - compuestos: nombres de tipos definidos en Types.
 - Arrays: se utiliza el nombre del tipo (base o compuesto) seguido de `*`.
 
-##### description [Opcional] 
+#### description [Opcional] 
 
 Comentario que tendrá el campo en código fuente o en la documentación.
