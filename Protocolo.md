@@ -35,22 +35,22 @@ El esqueleto de una definición de servicios es el siguiente.
 
 ### Atributos
 
-#### Deprecado ~~javaServiceException~~ [Opcional]
+#### ~~javaServiceException~~ [Opcional]
 
-Clase java (generación Android, Server) que encapsula la excepción de servicio
+*Deprecado* Clase java (generación Android, Server) que encapsula la excepción de servicio
 
-#### Deprecado ~~javaServiceExceptionListener~~ [Opcional]
+#### ~~javaServiceExceptionListener~~ [Opcional]
 
-Interfaz java (generación Android, Server) que es llamada con la excepción
+*Deprecado* Interfaz java (generación Android, Server) que es llamada con la excepción
 
-#### Deprecado ~~onSend~~ [Opcional]
+#### ~~onSend~~ [Opcional]
 
-Callback java notificado en caso de envío de mensaje
+*Deprecado* Callback java notificado en caso de envío de mensaje
 
-#### Deprecado ~~onReceive~~ [Opcional]
+#### ~~onReceive~~ [Opcional]
 
-Callback java notificado en caso de recepción de mensaje
+*Deprecado* Callback java notificado en caso de recepción de mensaje
 
-#### Deprecado ~~onError~~ [Opcional]
+#### ~~onError~~ [Opcional]
 
-Callback java notificado en caso de error
+*Deprecado* Callback java notificado en caso de error
