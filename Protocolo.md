@@ -1,3 +1,5 @@
+## Protocol
+
 Todo el contenido de dentro de una definición de servicios se integra dentro del tag `<protocol>`. Por convenio, se pone siempre el array de mensajes `<messages>` y después el array de tipos complejos `<types>`.
 
 El esqueleto de una definición de servicios es el siguiente.
@@ -31,26 +33,48 @@ El esqueleto de una definición de servicios es el siguiente.
     </protocol>
 ```
 
-## Protocol
+## Messages
+
+Definido en `<messages>`, se trata de un array de objetos `<message>`. No tiene atributos extra. 
+
+## Message 
+
+El esqueleto básico de un objeto Message es el siguiente:
+
+```xml
+<message [ATRIBUTOS_MESSAGE]>
+  <urlPattern>
+    <url [ATRIBUTOS_URL]/>
+  </urlPattern>
+  <request [ATRIBUTOS_REQUEST]>
+    <field [ATRIBUTOS_FIELD]/>
+    [...]
+  </request>
+  <response [ATRIBUTOS_RESPONSE]>
+    <field [ATRIBUTOS_FIELD]/>
+    [...]
+  </response>
+</message>
+```
 
 ### Atributos
 
-#### ~~javaServiceException~~ [Opcional]
+#### name
 
-*Deprecado* Clase java (generación Android, Server) que encapsula la excepción de servicio
+Nombre único del servicio 
 
-#### ~~javaServiceExceptionListener~~ [Opcional]
+#### service
 
-*Deprecado* Interfaz java (generación Android, Server) que es llamada con la excepción
+Grupo de servicios al que pertenece (varios mensajes con mismo service generarán la lógica en el mismo fichero)
 
-#### ~~onSend~~ [Opcional]
+#### method
 
-*Deprecado* Callback java notificado en caso de envío de mensaje
+Nombre del método para acceder al servicio
 
-#### ~~onReceive~~ [Opcional]
+#### description [Opcional] 
 
-*Deprecado* Callback java notificado en caso de recepción de mensaje
+Descripción del mensaje, comentario en documentación
 
-#### ~~onError~~ [Opcional]
+#### type
 
-*Deprecado* Callback java notificado en caso de error
+Tipo del mensaje. Valores posibles: Put, Get, Post, Delete, PostJSON, PutJSON
