@@ -31,3 +31,4 @@
 * Activar logging
 * Cacheado de respuestas
 * HTTPS y certificados
+* Cargar JSON locales
