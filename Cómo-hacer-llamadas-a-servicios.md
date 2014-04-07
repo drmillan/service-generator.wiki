@@ -28,6 +28,10 @@ new GetNodesLinesTask(this).execute(request, new TaskListener<GetNodesLinesReque
 });
 ```
 
+### Extender funcionalidad en Android
+
+Los Task no llaman directamente al código generado (BaseLogic), sino que llaman a la clase Logic. En ésta no se implementa nada en principio por defecto, pero podemos sobreescribir algún método de acceso a servicios para añadir funcionalidad. 
+
 ## iOS
 
 1. Se instancia el objeto del request, y se rellena con la información pertinente.
@@ -55,3 +59,7 @@ stopRequest.radius=[NSNumber numberWithInt:0];
   message:kLocaleCommonServiceError];
 }];
 ```
+
+### Extender funcionalidad en iOS
+
+Los Task no llaman directamente al código generado (BaseLogic), sino que llaman a la clase Logic. En ésta no se implementa nada en principio por defecto, pero podemos sobreescribir algún método de acceso a servicios para añadir funcionalidad. 
