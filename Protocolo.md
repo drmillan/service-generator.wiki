@@ -100,7 +100,9 @@ Tipo del mensaje. Valores posibles: Put, Get, Post, Delete, PostJSON, PutJSON
 
 La url del entrypoint rest. Se encapsula en un mensaje `<urlAddress>`.
 
-#### address: La dirección con la que se accede al servicio.
+#### address
+
+La dirección con la que se accede al servicio.
 
 La url de acceso al servicio puede contener parámetros, que estarán definidos con el formato `${nombreParametro}`, estos parámetros se sustituirán por el valor del mismo en las propiedades de sistema (`System.getProperty`) en Android, y como un `#define kNombreParametro` en iOS.
 
@@ -109,7 +111,9 @@ Si no se encuentran los parámetros en ese nivel, se consultan entre las propied
 ### Request
 
 #### name
+
 Nombre del DTO en el código generado
 
 ##### typeRef
+
 True si este DTO no debe ser generado por ser definido en el bloque de types
