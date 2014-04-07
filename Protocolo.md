@@ -1,6 +1,6 @@
-* [Message](#Message)
-* [Type](#Type)
-* [Field](#Field)
+* [Message](#message) ([Request](#request), [Response](#response) y [Url](#url))
+* [Type](#type)
+* [Field](#field)
 
 ## Protocol
 
