@@ -30,7 +30,13 @@ new GetNodesLinesTask(this).execute(request, new TaskListener<GetNodesLinesReque
 
 ## iOS
 
-```objective-c
+1. Se instancia el objeto del request, y se rellena con la información pertinente.
+2. Se llama al método definido en el archivo de definiciones de los servicios, terminado en `TaskForRequest`. Por ejemplo, para el método `getStopsFromStop` sería `getStopsFromStopTaskForRequest`.
+3. Hay dos bloques de respuesta, `completed` y `error`. Se pueden implementar o no (pasando nil). 
+
+Ejemplo con código real:
+
+```obj-c
 GetStopsFromStopRequestDTO *stopRequest = [GetStopsFromStopRequestDTO new];
 stopRequest.idStop=self.stopId;
 stopRequest.radius=[NSNumber numberWithInt:0];
@@ -39,17 +45,8 @@ stopRequest.radius=[NSNumber numberWithInt:0];
   
   if (response.stops.count > 0) {
     
-    self.stop = response.stops[0];
-    
-    self.address=self.stop.name;
-    [self.tableView reloadData];
-    
-    CLLocationCoordinate2D coord=CLLocationCoordinate2DMake([self.stop.latitude floatValue], [self.stop.longitude floatValue]);
-    [self.mapView setRegion:MKCoordinateRegionMake(coord,MKCoordinateSpanMake(0.002,0.002))];
-    SPMapAnnotation *annotation = [SPMapAnnotation new];
-    annotation.coordinate=coord;
-    [self.mapView addAnnotation:annotation];
-    
+    self.stop = response.stops[0];    
+    // Other things [...]    
   }
   
 } error:^(NSError *error) {
