@@ -96,5 +96,6 @@ Este punto es ideal para, por ejemplo, poner un resultado "fallido" en vez de de
 JSONObject preProcessJSON(String logic,String method,JSONObject jsonObject);
 ```
 
+Una vez la String se ha convertido en JSONObject, podemos modificar el objeto aquí antes de pasárselo a los DAO que transformen el objeto en un DTO.
 
 ### iOS
