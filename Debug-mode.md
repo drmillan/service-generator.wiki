@@ -25,3 +25,9 @@ public class App extends Application {
 ```
 
 ### iOS
+
+En el archivo de Defines, típicamente `MVYDefines.h`, o en el mismo archivo .pch, hay que usar la siguiente línea para activar el logging.
+
+```objective-c
+#define SERVICE_DEBUG 1
+```
