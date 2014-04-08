@@ -41,7 +41,6 @@ En este punto, también se pueden inyectar parámetros en el propio objeto reque
 
 De vuelta debemos pasar la misma url (tratada ya o dejándola tal cual) para que el sistema haga las sustituciones.
 
-
 ```java
 String postInjectURLParameters(String logic,String method,String url,Object request);
 ```
@@ -104,6 +103,11 @@ Una vez la String se ha convertido en JSONObject, podemos modificar el objeto aq
 
 Los hooks están definidos en `LogicFilter.h`.
 
+En todos los servicios hay unos parámetros comunes, que son onService y onMethod.
+
+* En `onService` recibimos el nombre del servicio, tal cual está definido en el campo `service` del [XML de definición de servicios](https://github.com/mobivery/service-generator/wiki/Protocolo#message).
+* En `onMethod` recibimos el nombre del método del servicio dado que se va a llamar, definido en el campo `method` del [XML de definición de servicios](https://github.com/mobivery/service-generator/wiki/Protocolo#message)..
+
 ```objective-c
 - (NSString *) preInjectURLParameters:(NSString *)url withObject:(NSObject *)obj onService:(NSString *)serviceName onMethod:(NSString *)methodName;
 - (NSString *) postInjectURLParameters:(NSString *)url withObject:(NSObject *)obj onService:(NSString *)serviceName onMethod:(NSString *)methodName;
@@ -124,34 +128,68 @@ Para más información sobre cómo usar un Hook custom para un tipo de servicio,
 - (NSString *) preInjectURLParameters:(NSString *)url withObject:(NSObject *)obj onService:(NSString *)serviceName onMethod:(NSString *)methodName;
 ```
 
+Esta función recibe el objeto de request `obj` y la url a la que se va a efectuar la petición "en principio", sin haber sustituido los parámetros que hubiera en la url del estilo `${miParametro}`. Podemos inyectar nuevos parámetros en la url si queremos o cambiar los parámetros que haya.
+
+En este punto, también se pueden inyectar parámetros en el propio objeto request sin tener que recurrir a la url. Por ejemplo, en EMT se inyectaron los identificadores y contraseñas de acceso a los servicios en todas las llamadas aquí.
+
+De vuelta debemos pasar la misma url (tratada ya o dejándola tal cual) para que el sistema haga las sustituciones.
+
 ```objective-c
 - (NSString *) postInjectURLParameters:(NSString *)url withObject:(NSObject *)obj onService:(NSString *)serviceName onMethod:(NSString *)methodName;
 ```
+
+Esta función se ejecuta cuando ya se han sustituido las variables en la URL por sus valores correspondientes. 
+
+Es ideal para inyectar parámetros en la url, tales como firmado de API "apiSig" (como en el proyecto de Simyo o de Edenred).
+
+De vuelta pasamos la url final a la que se hará la petición. Se devuelve "tal cual" si no queremos modificar nada.
 
 ```objective-c
 - (NSString *) escapeUrl:(NSString *)url onService:(NSString *)serviceName onMethod:(NSString *)methodName;
 ```
 
+En esta función se recibe la URL de acceso al servicio antes de ser escapada y urlencodeada, por si quisiéramos hacer un hash de la url antes de modificarla con el urlencodeo. 
+
 ```objective-c
 - (NSMutableURLRequest *)manageRequest:(NSMutableURLRequest *)request onService:(NSString *)serviceName onMethod:(NSString *)methodName;
 ```
+
+Esta función nos expone todos los objetos que van a usarse en la petición http que se va a efectuar. Podemos cambiar lo que queramos aquí. 
+
+Es ideal para cambiar tiempos de timeout en la respuesta del servicio o inyectar cabeceras. En proyectos que usan OAuth2 o autenticaciones similares se han inyectado los parámetros en la cabecera en este punto.
 
 ```objective-c
 - (id)preprocessCacheHitForRequest:(id)request withCachedResponse:(id)cachedResponse onService:(NSString *)serviceName onMethod:(NSString *)methodName;
 ```
 
+Esta función se ejecuta cuando hay un sistema de cacheado activo, y se ha encontrado un "hit" para nuestra request. Si queremos modificar algo en el DTO que devolverá (el que sale de la caché) debemos modificar el objeto `cachedResponse` y devolverlo en la función.
+
+Por defecto, hay que devolver `cachedResponse`, ya esté tratado o no.
+
+Si se devuelve `nil` en vez del objeto `cachedResponse` se cancela el cacheado, y se procede con la petición como si no hubiese encontrado nada en caché.
+
 ```objective-c
 - (AFSecurityPolicy *) preprocessSecurityPolicy:(AFSecurityPolicy *)securityPolicy onService:(NSString *)serviceName onMethod:(NSString *)methodName;
 ```
+
+Por defecto, en AFSecurityPolicy se van a admitir todos los certificados SSL. Si queremos un tratamiento más granular sobre los mismos para sólo admitir los de confianza o uno en particular, debemos modificar el objeto `securityPolicy` y devolverlo en esta función.
 
 ```objective-c
 - (NSString *) preprocessResponse:(NSString *)responseString onService:(NSString *)serviceName onMethod:(NSString *)methodName;
 ```
 
+Una vez se ha pasado el contenido de la respuesta del servidor a NSString, se llama a esta función. Aquí podemos manipular la string y devolverla con cambios si así lo deseamos.
+
+Este punto es ideal para, por ejemplo, poner un resultado "fallido" en vez de dejar pasar un `null` si se diera el caso. 
+
 ```objective-c
 - (NSDictionary *) preprocessResponseAsDictionary:(NSDictionary *)responseDict onService:(NSString *)serviceName onMethod:(NSString *)methodName;
 ```
 
+Una vez la NSString se ha convertido en un NSDictionary via el deserializador JSON de iOS, podemos modificar el objeto aquí antes de pasárselo a los DAO que transformen el objeto en un DTO.
+
 ```objective-c
 - (UIView *) loadingViewForTasks;
 ```
+
+Vista bloqueante de carga para las operaciones de red. Si queremos desactivarla, aquí debemos devolver `nil`. Si no, existe una implementación por defecto de un spinner.
