@@ -33,13 +33,31 @@ public interface FilterInterface {
 String preInjectURLParameters(String logic,String method,String url,Object request);
 ```
 
+Esta función recibe el objeto de request y la url a la que se va a efectuar la petición "en principio", sin haber sustituido los parámetros que hubiera en la url del estilo `${miParametro}`. Podemos inyectar nuevos parámetros en la url si queremos o cambiar los parámetros que haya.
+
+De vuelta debemos pasar la misma url (tratada ya o dejándola tal cual) para que el sistema haga las sustituciones.
+
+
 ```java
 String postInjectURLParameters(String logic,String method,String url,Object request);
 ```
 
+Esta función se ejecuta cuando ya se han sustituido las variables en la URL por sus valores correspondientes. 
+
+Es ideal para inyectar parámetros en la url, tales como firmado de API "apiSig" (como en el proyecto de Simyo o de Edenred). 
+
+De vuelta pasamos la url final a la que se hará la petición. Se devuelve "tal cual" si no queremos modificar nada.
+
 ```java
 Object cacheHit(String logic, String method, Object request, Object response);
 ```
+
+Esta función se ejecuta cuando hay un sistema de cacheado activo, y se ha encontrado un "hit" para nuestra request. Si queremos modificar algo en el DTO que devolverá (el que sale de la caché) debemos modificar el objeto `response` y devolverlo en la función.
+
+Por defecto, hay que devolver `response`, ya esté tratado o no.
+
+Si se devuelve `null` en vez del objeto `response` se cancela el cacheado, y se procede con la petición como si no hubiese encontrado nada en caché.
+
 ```java
 void preExecute(String logic,String method,DefaultHttpClient client, HttpRequestBase request, CookieStore cookieStore, HttpContext context);
 ```
