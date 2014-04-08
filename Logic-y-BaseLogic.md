@@ -1,12 +1,12 @@
 ## BaseLogic
 
-El código de acceso a red, las llamadas a serializar / deserializar y todo lo demás se hace en estas clases. Se generan en cada invocación del generador de servicios, por lo que no se debe incluir código aquí sino en las clases Logic. 
+El código de acceso a red, las llamadas a serializar / deserializar y todo lo demás se hace en estas clases singleton. Se generan en cada invocación del generador de servicios, por lo que no se debe incluir código aquí sino en las clases Logic. 
 
 También contiene los getters / setters para el cacheado, por si quisiéramos especificar un sistema de caché.
 
 ## Logic
 
-Estas clases heredan de BaseLogic, y pueden sobreescribir las funcionalidades para añadir nuevos comportamientos. 
+Estos singleton heredan de BaseLogic, y pueden sobreescribir las funcionalidades para añadir nuevos comportamientos. 
 
 Las clases Task llaman a las clases Logic. 
 
