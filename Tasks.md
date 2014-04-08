@@ -2,8 +2,6 @@ Los Task son los encargados de la ejecución asíncrona de las llamadas de netwo
 
 ### Android
 
-Ejemplo de invocación Android:
-
 ```java
 GetNodesLinesRequestDTO request = new GetNodesLinesRequestDTO();
 request.setNodes(stopId);
@@ -28,9 +26,13 @@ new GetNodesLinesTask(this).execute(request, new TaskListener<GetNodesLinesReque
 
 En Android tenemos la posibilidad también de pasar parámetros extra al Task, para indicarle un layout de una vista de carga (bloqueante) y que se ponga automáticamente en pantalla mientras sea necesario. 
 
-### iOS
+Con el constructor:
+```java
+public MyServiceMethodTask(Activity activity,int loadingView,int progressText, int loadingText)
+```
+de cada servicio podemos definir qué layout de vista de carga mostrar, y si éste tuviera un porcentaje de progreso, poner la id de la string definida en progressText como texto. 
 
-Ejemplo de invocación iOS:
+### iOS
 
 ```objective-c
 GetStopsFromStopRequestDTO *stopRequest = [GetStopsFromStopRequestDTO new];
