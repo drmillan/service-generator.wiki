@@ -8,7 +8,11 @@ Añadir filtros específicos es idóneo en ciertos casos (aparte de tener la est
 
 ### Android
 
-Los hooks están definidos en el archivo `FilterInterface.java`.
+Los hooks están definidos en el archivo `FilterInterface.java`. 
+
+En todos los servicios hay unos parámetros comunes, que son `logic` y `method`.
+* `logic` es el nombre del servicio, tal cual está definido en el campo `service` del [XML de definición de servicios](https://github.com/mobivery/service-generator/wiki/Protocolo#message).
+* `method` es el nombre del método del servicio dado que se va a llamar, definido en el campo `method` del [XML de definición de servicios](https://github.com/mobivery/service-generator/wiki/Protocolo#message).
 
 ```java
 public interface FilterInterface {
@@ -22,5 +26,39 @@ public interface FilterInterface {
   JSONObject preProcessJSON(String logic,String method,JSONObject jsonObject);
 }
 ```
+
+#### Funciones
+
+```java
+String preInjectURLParameters(String logic,String method,String url,Object request);
+```
+
+```java
+String postInjectURLParameters(String logic,String method,String url,Object request);
+```
+
+```java
+Object cacheHit(String logic, String method, Object request, Object response);
+```
+```java
+void preExecute(String logic,String method,DefaultHttpClient client, HttpRequestBase request, CookieStore cookieStore, HttpContext context);
+```
+
+```java
+void postExecute(String logic,String method,DefaultHttpClient client, HttpRequestBase request, HttpResponse response, CookieStore cookieStore);
+```
+
+```java
+String preprocessResponse(String logic,String method,String responseString);
+```
+
+```java
+DefaultHttpClient preprocessHttpClient(String logic,String method,DefaultHttpClient httpClient);
+```
+
+```java
+JSONObject preProcessJSON(String logic,String method,JSONObject jsonObject);
+```
+
 
 ### iOS
