@@ -40,7 +40,7 @@ Los Task no llaman directamente al código generado (BaseLogic), sino que llaman
 
 Ejemplo con código real:
 
-```obj-c
+```objective-c
 GetStopsFromStopRequestDTO *stopRequest = [GetStopsFromStopRequestDTO new];
 stopRequest.idStop=self.stopId;
 stopRequest.radius=[NSNumber numberWithInt:0];
