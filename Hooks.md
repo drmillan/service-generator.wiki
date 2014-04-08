@@ -27,6 +27,8 @@ public interface FilterInterface {
 }
 ```
 
+Para más información sobre cómo usar un Hook custom para un tipo de servicio, lee la sección [Añadir filtros específicos por servicio](https://github.com/mobivery/service-generator/wiki/Hooks-custom#android).
+
 #### Funciones
 
 ```java
@@ -111,5 +113,43 @@ Los hooks están definidos en `LogicFilter.h`.
 - (NSDictionary *) preprocessResponseAsDictionary:(NSDictionary *)responseDict onService:(NSString *)serviceName onMethod:(NSString *)methodName;
 - (id)preprocessCacheHitForRequest:(id)request withCachedResponse:(id)cachedResponse onService:(NSString *)serviceName onMethod:(NSString *)methodName;
 - (AFSecurityPolicy *) preprocessSecurityPolicy:(AFSecurityPolicy *)securityPolicy onService:(NSString *)serviceName onMethod:(NSString *)methodName;
+- (UIView *) loadingViewForTasks;
+```
+
+Para más información sobre cómo usar un Hook custom para un tipo de servicio, lee la sección [Añadir filtros específicos por servicio](https://github.com/mobivery/service-generator/wiki/Hooks-custom#ios).
+
+#### Funciones 
+
+```objective-c
+- (NSString *) preInjectURLParameters:(NSString *)url withObject:(NSObject *)obj onService:(NSString *)serviceName onMethod:(NSString *)methodName;
+
+```objective-c
+- (NSString *) postInjectURLParameters:(NSString *)url withObject:(NSObject *)obj onService:(NSString *)serviceName onMethod:(NSString *)methodName;
+
+```objective-c
+- (NSString *) escapeUrl:(NSString *)url onService:(NSString *)serviceName onMethod:(NSString *)methodName;
+```
+
+```objective-c
+- (NSMutableURLRequest *)manageRequest:(NSMutableURLRequest *)request onService:(NSString *)serviceName onMethod:(NSString *)methodName;
+```
+
+```objective-c
+- (id)preprocessCacheHitForRequest:(id)request withCachedResponse:(id)cachedResponse onService:(NSString *)serviceName onMethod:(NSString *)methodName;
+```
+
+```objective-c
+- (AFSecurityPolicy *) preprocessSecurityPolicy:(AFSecurityPolicy *)securityPolicy onService:(NSString *)serviceName onMethod:(NSString *)methodName;
+```
+
+```objective-c
+- (NSString *) preprocessResponse:(NSString *)responseString onService:(NSString *)serviceName onMethod:(NSString *)methodName;
+```
+
+```objective-c
+- (NSDictionary *) preprocessResponseAsDictionary:(NSDictionary *)responseDict onService:(NSString *)serviceName onMethod:(NSString *)methodName;
+```
+
+```objective-c
 - (UIView *) loadingViewForTasks;
 ```
