@@ -35,6 +35,8 @@ String preInjectURLParameters(String logic,String method,String url,Object reque
 
 Esta función recibe el objeto de request y la url a la que se va a efectuar la petición "en principio", sin haber sustituido los parámetros que hubiera en la url del estilo `${miParametro}`. Podemos inyectar nuevos parámetros en la url si queremos o cambiar los parámetros que haya.
 
+En este punto, también se pueden inyectar parámetros en el propio objeto request sin tener que recurrir a la url. Por ejemplo, en EMT se inyectaron los identificadores y contraseñas de acceso a los servicios en todas las llamadas aquí.
+
 De vuelta debemos pasar la misma url (tratada ya o dejándola tal cual) para que el sistema haga las sustituciones.
 
 
@@ -44,7 +46,7 @@ String postInjectURLParameters(String logic,String method,String url,Object requ
 
 Esta función se ejecuta cuando ya se han sustituido las variables en la URL por sus valores correspondientes. 
 
-Es ideal para inyectar parámetros en la url, tales como firmado de API "apiSig" (como en el proyecto de Simyo o de Edenred). 
+Es ideal para inyectar parámetros en la url, tales como firmado de API "apiSig" (como en el proyecto de Simyo o de Edenred).
 
 De vuelta pasamos la url final a la que se hará la petición. Se devuelve "tal cual" si no queremos modificar nada.
 
@@ -59,20 +61,36 @@ Por defecto, hay que devolver `response`, ya esté tratado o no.
 Si se devuelve `null` en vez del objeto `response` se cancela el cacheado, y se procede con la petición como si no hubiese encontrado nada en caché.
 
 ```java
+DefaultHttpClient preprocessHttpClient(String logic,String method,DefaultHttpClient httpClient);
+```
+
+Este punto recibe un objeto DefaultHttpClient para que hagamos con él lo que queramos. Por defecto, el generador nos permite hacer llamadas seguras a servicios HTTPS bajo la política de aceptar todos los certificados.
+
+Podemos cambiar cómo se gestionan los certificados pasando aquí un nuevo DefaultHttpClient que sea más acorde a nuestras necesidades. Para más información, puedes visitar la sección sobre [HTTPS y certificados](https://github.com/mobivery/service-generator/wiki/HTTPS-y-certificados). 
+
+```java
 void preExecute(String logic,String method,DefaultHttpClient client, HttpRequestBase request, CookieStore cookieStore, HttpContext context);
 ```
+
+Esta función nos expone todos los objetos que van a usarse en la petición http que se va a efectuar. Podemos cambiar lo que queramos aquí. 
+
+Es ideal para cambiar tiempos de timeout en la respuesta del servicio o inyectar cabeceras. En proyectos que usan OAuth2 o autenticaciones similares se han inyectado los parámetros en la cabecera en este punto.
+
+También se puede manipular la petición a placer.
 
 ```java
 void postExecute(String logic,String method,DefaultHttpClient client, HttpRequestBase request, HttpResponse response, CookieStore cookieStore);
 ```
 
+En este punto ya se ha efectuado la llamada al servicio, y tenemos de vuelta el resultado en `response`. Podemos manipularlo antes de que se parsee y se extraigan los datos del HttpResponse.
+
 ```java
 String preprocessResponse(String logic,String method,String responseString);
 ```
 
-```java
-DefaultHttpClient preprocessHttpClient(String logic,String method,DefaultHttpClient httpClient);
-```
+Una vez se ha pasado el contenido del HttpResponse a String, se llama a esta función. Aquí podemos manipular la string y devolverla con cambios si así lo deseamos.
+
+Este punto es ideal para, por ejemplo, poner un resultado "fallido" en vez de dejar pasar un `null` si se diera el caso. 
 
 ```java
 JSONObject preProcessJSON(String logic,String method,JSONObject jsonObject);
