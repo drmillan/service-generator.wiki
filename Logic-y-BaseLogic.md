@@ -8,4 +8,6 @@ También contiene los getters / setters para el cacheado, por si quisiéramos es
 
 Estas clases heredan de BaseLogic, y pueden sobreescribir las funcionalidades para añadir nuevos comportamientos. 
 
+Las clases Task llaman a las clases Logic. 
+
 En **Android** estas clases hacen las llamadas de forma síncrona, por lo que siempre se tienen que se ejecutar en un hilo diferente al de pintado. Idealmente las clases Task se encargan de esto, pero en el caso de querer encadenar varias llamadas seguidas deberá hacerse manualmente. 
