@@ -58,5 +58,77 @@ Se añade el filtro **en el constructor privado de las clases Logic heredadas**.
 
 ### iOS
 
-Se añade el filtro **en el constructor privado de las clases Logic heredadas**, para lo cual hay dos opciones: o bien se añade dentro del bloque del `dispatch_once`, o se sobreescribe el constructor por defecto, a gusto del consumidor. Lo ideal es hacer el filtro en una clase aparte, por mayor limpieza en el código.
+Se añade el filtro **en el constructor privado de las clases Logic heredadas**, para lo cual hay dos opciones: o bien se añade dentro del bloque del `dispatch_once`, o se sobreescribe el constructor por defecto, a gusto del consumidor. 
 
+Constructor privado añadido a MyServiceLogic:
+
+```objective-c
+- (id)init {
+    self = [super init];
+    if (self) {
+        [self addFilter: [MyServiceFilter new]];
+    }
+    return self;
+}
+```
+
+MyServiceFilter.h
+```objective-c
+#import <Foundation/Foundation.h>
+#import "LogicFilter.h"
+
+
+@interface MyServiceFilter : LogicFilter
+@end
+```
+
+MyServiceFilter.m
+```objective-c
+#import "MyServiceFilter.h"
+
+
+@implementation MyServiceFilter
+
+- (NSString *)preInjectURLParameters:(NSString *)url withObject:(NSObject *)obj onService:(NSString *)serviceName onMethod:(NSString *)methodName {
+    // Your stuff here
+    return url;
+}
+
+- (NSString *)postInjectURLParameters:(NSString *)url withObject:(NSObject *)obj onService:(NSString *)serviceName onMethod:(NSString *)methodName {
+    // Your stuff here
+    return url;
+}
+
+- (NSString *)escapeUrl:(NSString *)url onService:(NSString *)serviceName onMethod:(NSString *)methodName {
+    // Your stuff here
+    return url;
+}
+
+- (NSMutableURLRequest *)manageRequest:(NSMutableURLRequest *)request onService:(NSString *)serviceName onMethod:(NSString *)methodName {
+    // Your stuff here
+    return request;
+}
+
+- (NSString *)preprocessResponse:(NSString *)responseString onService:(NSString *)serviceName onMethod:(NSString *)methodName {
+    // Your stuff here
+    return responseString;
+}
+
+- (NSDictionary *)preprocessResponseAsDictionary:(NSDictionary *)responseDict onService:(NSString *)serviceName onMethod:(NSString *)methodName {
+    // Your stuff here
+    return responseDict;
+}
+
+- (id)preprocessCacheHitForRequest:(id)request withCachedResponse:(id)cachedResponse onService:(NSString *)serviceName onMethod:(NSString *)methodName {
+    // Your stuff here
+    return cachedResponse;
+}
+
+- (UIView *)loadingViewForTasks {
+    // Your stuff here
+    return nil;
+}
+
+
+@end
+```
