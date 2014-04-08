@@ -27,7 +27,7 @@
 
 ### Avanzado
 
-* [Activar logging]()
+* [Activar logging](https://github.com/mobivery/service-generator/wiki/Debug-mode)
 * [Cacheado de respuestas]()
 * [HTTPS y certificados]()
 * [Cargar JSON locales]()
