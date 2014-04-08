@@ -1,1 +1,47 @@
 Los Task son los encargados de la ejecución asíncrona de las llamadas de networking. Son las clases que deben invocarse desde el código de los Controllers / Activities, ya que tienen unos callbacks muy útiles que se ejecutan ya directamente en el hilo de pintado ideales para mostrar los resultados recuperados de la llamada a servicios.
+
+Ejemplo de invocación Android:
+
+```java
+GetNodesLinesRequestDTO request = new GetNodesLinesRequestDTO();
+request.setNodes(stopId);
+new GetNodesLinesTask(this).execute(request, new TaskListener<GetNodesLinesRequestDTO, GetNodesLinesResponseDTO>() {
+  @Override
+  public void onServiceResponse(GetNodesLinesRequestDTO request, GetNodesLinesResponseDTO response, ResponseInfo responseInfo) {
+    if (response != null) {
+      showData(response);
+    } else {
+      hideLoading();
+      Toast.makeText(StopDetailActivity.this, R.string.stop_detail_service_error, Toast.LENGTH_LONG).show();
+    }
+  }
+  
+  @Override
+  public void onServiceError(GetNodesLinesRequestDTO request, Exception ex) {
+    hideLoading();
+    Toast.makeText(StopDetailActivity.this, R.string.common_service_error, Toast.LENGTH_LONG).show();
+  }
+});
+```
+
+Ejemplo de invocación iOS:
+
+```objectivec
+GetStopsFromStopRequestDTO *stopRequest = [GetStopsFromStopRequestDTO new];
+stopRequest.idStop=self.stopId;
+stopRequest.radius=[NSNumber numberWithInt:0];
+[GetStopsFromStopTask getStopsFromStopTaskForRequest:stopRequest completed:^(NSInteger statusCode, GetStopsFromStopResponseDTO *response) {
+  // Find the stop info for this stop
+  
+  if (response.stops.count > 0) {
+    
+    self.stop = response.stops[0];    
+    // Other things [...]    
+  }
+  
+} error:^(NSError *error) {
+  [CSNotificationView showInViewController:self
+  style:CSNotificationViewStyleError
+  message:kLocaleCommonServiceError];
+}];
+```
