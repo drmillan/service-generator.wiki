@@ -49,6 +49,7 @@ Se añade el filtro **en el constructor privado de las clases Logic heredadas**.
 
         @Override
         public JSONObject preProcessJSON(String logic, String method, JSONObject jsonObject) { 
+            // Do custom stuff
             return jsonObject;
         }
     });
@@ -56,3 +57,6 @@ Se añade el filtro **en el constructor privado de las clases Logic heredadas**.
 ```
 
 ### iOS
+
+Se añade el filtro **en el constructor privado de las clases Logic heredadas**, para lo cual hay dos opciones: o bien se añade dentro del bloque del `dispatch_once`, o se sobreescribe el constructor por defecto, a gusto del consumidor. Lo ideal es hacer el filtro en una clase aparte, por mayor limpieza en el código.
+
