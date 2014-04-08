@@ -4,6 +4,7 @@ Si unos servicios requieren de algún tipo de tratamiento especial y común a su
 
 Se añade el filtro **en el constructor privado de las clases Logic heredadas**. Lo ideal es hacer el filtro en una clase aparte, por mayor limpieza en el código.
 
+MyServiceLogic.java
 ```java
   private MyServiceLogic() {
     addFilter(new FilterInterface() {
