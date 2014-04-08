@@ -122,9 +122,11 @@ Para más información sobre cómo usar un Hook custom para un tipo de servicio,
 
 ```objective-c
 - (NSString *) preInjectURLParameters:(NSString *)url withObject:(NSObject *)obj onService:(NSString *)serviceName onMethod:(NSString *)methodName;
+```
 
 ```objective-c
 - (NSString *) postInjectURLParameters:(NSString *)url withObject:(NSObject *)obj onService:(NSString *)serviceName onMethod:(NSString *)methodName;
+```
 
 ```objective-c
 - (NSString *) escapeUrl:(NSString *)url onService:(NSString *)serviceName onMethod:(NSString *)methodName;
