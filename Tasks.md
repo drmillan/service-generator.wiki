@@ -1,1 +1,1 @@
-Placeholder.
+Los Task son los encargados de la ejecución asíncrona de las llamadas de networking. Son las clases que deben invocarse desde el código de los Controllers / Activities, ya que tienen unos callbacks muy útiles que se ejecutan ya directamente en el hilo de pintado ideales para mostrar los resultados recuperados de la llamada a servicios.
