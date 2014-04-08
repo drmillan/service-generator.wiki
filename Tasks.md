@@ -26,7 +26,7 @@ new GetNodesLinesTask(this).execute(request, new TaskListener<GetNodesLinesReque
 
 Ejemplo de invocación iOS:
 
-```objectivec
+```objective-c
 GetStopsFromStopRequestDTO *stopRequest = [GetStopsFromStopRequestDTO new];
 stopRequest.idStop=self.stopId;
 stopRequest.radius=[NSNumber numberWithInt:0];
