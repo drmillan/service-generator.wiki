@@ -1,5 +1,7 @@
 Los Task son los encargados de la ejecución asíncrona de las llamadas de networking. Son las clases que deben invocarse desde el código de los Controllers / Activities, ya que tienen unos callbacks muy útiles que se ejecutan ya directamente en el hilo de pintado ideales para mostrar los resultados recuperados de la llamada a servicios.
 
+### Android
+
 Ejemplo de invocación Android:
 
 ```java
@@ -24,6 +26,10 @@ new GetNodesLinesTask(this).execute(request, new TaskListener<GetNodesLinesReque
 });
 ```
 
+En Android tenemos la posibilidad también de pasar parámetros extra al Task, para indicarle un layout de una vista de carga (bloqueante) y que se ponga automáticamente en pantalla mientras sea necesario. 
+
+### iOS
+
 Ejemplo de invocación iOS:
 
 ```objective-c
@@ -45,3 +51,5 @@ stopRequest.radius=[NSNumber numberWithInt:0];
   message:kLocaleCommonServiceError];
 }];
 ```
+
+Por defecto, en iOS se usará el hook `(UIView*) loadingView` localizado en el Helper principal como vista de carga bloqueante. Si queremos otro tipo de vista de carga podemos cambiar la función que viene dentro del método, o si queremos que no exista, podemos hacer que ese método devuelva `nil`.
