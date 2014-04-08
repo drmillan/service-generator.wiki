@@ -22,8 +22,8 @@
 
 ### Hooks (Filtros)
 
-* [Configuración por defecto]()
-* [Añadir filtros específicos por servicio]()
+* [Configuración por defecto](https://github.com/mobivery/service-generator/wiki/Hooks)
+* [Añadir filtros específicos por servicio](https://github.com/mobivery/service-generator/wiki/Hooks-custom)
 
 ### Avanzado
 
