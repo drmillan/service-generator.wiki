@@ -61,7 +61,7 @@ MyServiceLogic.java
 
 Se añade el filtro **en el constructor privado de las clases Logic heredadas**, para lo cual hay dos opciones: o bien se añade dentro del bloque del `dispatch_once`, o se sobreescribe el constructor por defecto, a gusto del consumidor. 
 
-Constructor privado añadido a MyServiceLogic:
+Constructor privado añadido a MyServiceLogic.m:
 
 ```objective-c
 - (id)init {
