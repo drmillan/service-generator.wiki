@@ -10,7 +10,26 @@ Ejemplos de implementación.
 
 MyServiceLogic.java
 ```java
+    private GetStoresResponseDTO storesResponse = null;
 
+    @Override
+    public GetStoresResponseDTO getStores(GetStoresRequestDTO getStoresRequestDTO, ResponseInfo responseInfo) throws ServiceException {
+
+        // Open JSON file from assets and convert its contents to string
+        String rawData = AssetsHelper.getStringFromAsset(App.getApplication(), "db/stores.json");
+        
+        if (storesResponse == null) {
+            try {
+
+                JSONObject jsonObject = new JSONObject(rawData);
+                storesResponse = GetStoresResponseDAO.getInstance().create(jsonObject);
+
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
+        }
+        return storesResponse;
+    }
 ```
 
 AssetsHelper.java
