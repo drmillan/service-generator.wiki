@@ -101,11 +101,19 @@ new GetStopsFromStopTask(this).execute(request, new TaskListener<GetStopsFromSto
 
 ###### UnlimitedMemoryCache
 
+Se almacenan en memoria las respuestas hasta que el sistema operativo limpie los datos y esto desaparezca.
+
 ###### UnlimitedWeakMemoryCache
+
+Se almacenan en memoria referencias débiles a los objetos response.
 
 ###### LruMemoryCache
 
+Se almacenan en memoria tantos objetos como indiquemos de máximo, y se mantendrán vivos los que sobrevivan a la purga de objetos usando un algoritmo LRU.
+
 ###### LimitedAgeMemoryCache
+
+Le pasamos como parámetro cualquiera de los otros sistemas de caché en memoria, y además añadimos el valor en milisegundos de validez que queramos darle a esos datos. Pasado ese tiempo, los valores almacenados serán marcados como inválidos.
 
 ##### Disco
 
