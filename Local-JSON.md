@@ -63,5 +63,28 @@ public class AssetsHelper {
 
 ### iOS
 
+Ejemplos de implementación.
+
+MyServiceLogic.m
 ```objective-c
+-(GetStoresResponseDTO *) getStores:(GetStoresRequestDTO *)getStoresRequestDTO onError:(NSError *__autoreleasing *)inError {
+    NSError *error=nil;
+    NSData *data;
+    NSString *storesFilePath = [[NSBundle mainBundle] pathForResource:@"stores" ofType:@"json"];
+	data = [NSData dataWithContentsOfFile:storesFilePath];
+    
+    NSDictionary *json = [NSJSONSerialization JSONObjectWithData:data options:kNilOptions error:&error];
+    
+    if (!error) {
+        _ModelGenLog(@"JSON: %@",json);
+        return [[GetStoresResponseDAO sharedInstance] readFromDictionary:json];
+    } else {
+        _ModelGenLog(@"Error: %@",error);
+        if (inError) {
+            *inError=error;
+        }
+        return nil;			    	      
+    }
+
+}
 ```
