@@ -129,12 +129,78 @@ Usa internamente UnlimitedDiskCache, y le añade un tiempo de expiración a los 
 
 Para implementar un cacheado custom, debemos crear una clase que implemente el interfaz `CacheInterface`.
 
+```java
+public interface CacheInterface<T, Q> {
+    public void put(T request, Q response);
+    public Q get(T request);
+    public void remove(T request);
+    public Collection<T> keys();
+    public void clear();
+}
+```
+
+Siendo T el tipo de datos del objeto request y Q el tipo de datos del objeto response.
+
 ### iOS
 
 #### Asignar un cacheado a una llamada a servicios
 
+Cada método de cada servicio tiene su propio objeto de caché. Si el método en cuestión se llamase, por ejemplo, "GetStopsFromStop" en el servicio "EmtGEO", tenemos una property `cacheGetStopsFromStop` con la que podemos interactuar.
+
+Lo recomendable para añadir un sistema de caché a una llamada es llamar al setter de esa propiedad desde el constructor privado de las clases Logic heredadas.
+
+Por ejemplo, para el caso anteriormente dado:
+
+```objective-c
+// Get the shared instance and create it if necessary.
++ (EmtGEOLogic *)sharedInstance {    
+  static dispatch_once_t onceQueue;
+  static EmtGEOLogic *instance = nil;    
+  dispatch_once(&onceQueue, ^{ instance = [[self alloc] init]; });
+  return instance;
+}
+
+- (id)init {
+  self = [super init];
+  if (self) {
+    // Init caching strategies
+    self.cacheGetStopsFromStop = [LimitedAgeUnlimitedDiskCache cacheWithDirectory:@"stops_from_stop" maximumAgeInSeconds:ONE_DAY_IN_SECONDS];
+    self.cacheGetStopsLine = [LimitedAgeUnlimitedDiskCache cacheWithDirectory:@"stops_line" maximumAgeInSeconds:ONE_DAY_IN_SECONDS];
+  }
+  return self;
+}
+```
+
 #### Invalidar un resultado
 
+Hay que tener en cuenta que el generador de servicios desconoce si un resultado de un DTO es válido para nosotros o no (por ejemplo, si devolviese un DTO con el campo `"status": "fail"` y un mensaje de error), y puede ocurrir que estemos cacheando valores que realmente no nos valen.
+
+En estas situaciones tenemos dos posibles cursos de acción. 
+
+* Podemos invalidar directamente nosotros en el código desde donde hayamos hecho la llamada al servicio el resultado. Nos bastará con tener a mano el request con el que hemos hecho la petición, y invocar a `removeObjectForKey` en el objeto caché pasándoselo como parámetro.
+
+* Podemos usar el hook `- (id)preprocessCacheHitForRequest:(id)request withCachedResponse:(id)cachedResponse onService:(NSString *)serviceName onMethod:(NSString *)methodName;` detectando las condiciones de error de un determinado servicio y devolviendo `nil`. Por ejemplo, si en todos los servicios tenemos un campo `status` podemos obtener la propiedad `myDTO.status` usando introspección y comprobando que el resultado es OK o no. En caso de que no lo fuera, devolvemos nil y se acabó. 
+
 #### Sistemas de caché disponibles
+
+##### Memoria
+
+###### UnlimitedMemoryCache
+
+Se almacenan en memoria las respuestas hasta que el sistema operativo limpie los datos y esto desaparezca.
+
+###### LimitedAgeMemoryCache
+
+Le pasamos como parámetro cualquiera de los otros sistemas de caché en memoria, y además añadimos el valor en segundos de validez que queramos darle a esos datos. Pasado ese tiempo, los valores almacenados serán marcados como inválidos.
+
+##### Disco
+
+###### UnlimitedDiskCache
+
+Se almacenan los datos serializados en el subdirectorio indicado en los parámetros, dentro de los directorios de la caché. Se guardan bajo el directorio Library.
+
+###### LimitedAgeDiskCache
+
+Usa internamente UnlimitedDiskCache, y le añade un tiempo de expiración a los datos indicado en segundos.
 
 #### Cómo implementar un sistema de caché custom
