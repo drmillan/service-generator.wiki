@@ -205,6 +205,8 @@ Usa internamente UnlimitedDiskCache, y le añade un tiempo de expiración a los 
 
 #### Cómo implementar un sistema de caché custom
 
+Para implementar un cacheado custom, debemos crear una clase que implemente el protocolo `Cache.h`.
+
 ```objective-c
 #import <Foundation/Foundation.h>
 
