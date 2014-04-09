@@ -204,3 +204,24 @@ Se almacenan los datos serializados en el subdirectorio indicado en los parámet
 Usa internamente UnlimitedDiskCache, y le añade un tiempo de expiración a los datos indicado en segundos.
 
 #### Cómo implementar un sistema de caché custom
+
+```objective-c
+#import <Foundation/Foundation.h>
+
+@protocol Cache <NSObject>
+// Put object into cache
+- (void)setObject:(id)value forKey:(id)key;
+
+// Retrieve object from cache
+- (id)objectForKey:(id)key;
+
+// Remove object from cache
+- (void)removeObjectForKey:(id)key;
+
+// Retrieve all keys
+- (NSArray *)allKeys;
+
+// Remove all elements
+- (void)removeAllObjects;
+@end
+```
