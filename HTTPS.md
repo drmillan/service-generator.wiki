@@ -21,7 +21,7 @@ Si definimos `CHECK_SSL_CERTIFICATE`:
 #define CHECK_SSL_CERTIFICATE 1
 ```
 
-Se utilizará el modo "AFNETWORKING_PIN_SSL_CERTIFICATES" que comparará el certificado del servidor con la lista de confianza del dispositivo.
+Se utilizará el modo `AFNETWORKING_PIN_SSL_CERTIFICATES` que comparará el certificado del servidor con la lista de confianza del dispositivo.
 
 En este caso disponemos del siguiente método del Helper:
 
