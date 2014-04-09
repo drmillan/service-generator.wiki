@@ -8,7 +8,7 @@ Reducir nuestro tiempo de desarrollo en todas las operaciones repetitivas y mon�
 
 ### Estado de la documentación
 
-La documentación está **en desarrollo** en este momento. 
+La documentación está **en desarrollo** en este momento. Se ha completado todo salvo el apartado "Avanzado".
 
 ### Requisitos e instalación
 
