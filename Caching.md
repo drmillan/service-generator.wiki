@@ -97,7 +97,21 @@ new GetStopsFromStopTask(this).execute(request, new TaskListener<GetStopsFromSto
 
 #### Sistemas de caché disponibles
 
+##### Memoria
 
+###### UnlimitedMemoryCache
+
+###### UnlimitedWeakMemoryCache
+
+###### LruMemoryCache
+
+###### LimitedAgeMemoryCache
+
+##### Disco
+
+###### UnlimitedDiskCache
+
+###### LimitedAgeUnlimitedDiskCache
 
 #### Cómo implementar un sistema de caché custom
 
