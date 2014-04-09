@@ -119,9 +119,15 @@ Le pasamos como parámetro cualquiera de los otros sistemas de caché en memoria
 
 ###### UnlimitedDiskCache
 
+Se almacenan los datos serializados en el subdirectorio indicado en los parámetros, dentro de los directorios de la caché. 
+
 ###### LimitedAgeUnlimitedDiskCache
 
+Usa internamente UnlimitedDiskCache, y le añade un tiempo de expiración a los datos indicado en milisegundos.
+
 #### Cómo implementar un sistema de caché custom
+
+Para implementar un cacheado custom, debemos crear una clase que implemente el interfaz `CacheInterface`.
 
 ### iOS
 
