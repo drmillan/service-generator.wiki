@@ -50,7 +50,7 @@ private NfcLogic() {
     )
   );
 
-  // Memory cache for the app list, 1 hour tops
+  // Memory cache for the app list without time expiration
   setGetListAppsCache(    
     new LruMemoryCache<GetListAppsRequestDTO, GetListAppsResponseDTO>(10)
   );
@@ -60,6 +60,40 @@ private NfcLogic() {
 En este ejemplo, se guarda en un LruCache en memoria por tiempo máximo de 1 hora el resultado en el servicio LogonAppWithWorkstation. Además se guarda en una LruCache de 10 entradas máximo por tiempo ilimitado (hasta que el garbage collector diga lo contrario) el valor del servicio GetListApps.
 
 #### Invalidar un resultado
+
+Hay que tener en cuenta que el generador de servicios desconoce si un resultado de un DTO es válido para nosotros o no (por ejemplo, si devolviese un DTO con el campo `"status": "fail"` y un mensaje de error), y puede ocurrir que estemos cacheando valores que realmente no nos valen.
+
+En estas situaciones tenemos dos posibles cursos de acción. 
+
+1. Podemos invalidar directamente nosotros en el código desde donde hayamos hecho la llamada al servicio el resultado. Nos bastará con tener a mano el request con el que hemos hecho la petición, y invocar a `remove` en el objeto caché pasándoselo como parámetro.
+
+Ejemplo real:
+
+```java
+GetStopsFromStopRequestDTO request = new GetStopsFromStopRequestDTO();
+request.setIdStop(stopId);
+request.setStatistics("");
+request.setRadius(STOP_DETAIL_RADIUS);
+new GetStopsFromStopTask(this).execute(request, new TaskListener<GetStopsFromStopRequestDTO, GetStopsFromStopResponseDTO>() {
+  @Override
+  public void onServiceResponse(GetStopsFromStopRequestDTO request, GetStopsFromStopResponseDTO response, ResponseInfo responseInfo) {
+    if (response != null && response.getStops() != null && response.getStops().size() > 0) {
+      // Do stuff [ ... ]      
+    } else {
+      // Remove ourselves from cache because this is uninteresting
+      EmtGEOLogic.getInstance().getGetStopsFromStopCache().remove(request);
+    }
+  }
+  
+  @Override
+  public void onServiceError(GetStopsFromStopRequestDTO request, Exception ex) {
+    // Silently fail
+  }
+});
+}
+```
+
+2. Podemos usar el hook `Object cacheHit(String logic, String method, Object request, Object response);` detectando las condiciones de error de un determinado servicio y devolviendo `null`. Por ejemplo, si en todos los servicios tenemos un campo `status` podemos obtener el método `getStatus()` usando introspección, llamándolo, y comprobando que el resultado es OK o no. En caso de que no lo fuera, devolvemos null y se acabó. 
 
 #### Sistemas de caché disponibles
 
