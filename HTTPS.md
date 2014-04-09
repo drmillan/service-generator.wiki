@@ -25,15 +25,15 @@ Se utilizará el modo "AFNETWORKING_PIN_SSL_CERTIFICATES" que comparará el cert
 
 En este caso disponemos del siguiente método del Helper:
 
-´´´java
+```java
 (AFSecurityPolicy *) preprocessSecurityPolicy:(AFSecurityPolicy *)securityPolicy onService:(NSString *)serviceName onMethod:(NSString *)methodName;
-´´´
+```
 
 Este método servirá para especificar el tipo de AFSecurityPolicy de esta forma:
 
-´´´java	
+```java	
 AFSecurityPolicy *securityPolicy = [[AFSecurityPolicy alloc] init];
 securityPolicy.SSLPinningMode = AFSSLPinningModeNone;
-´´´
+```
 
 En caso de que no esté definido ´CHECK_SSL_CERTIFICATE´, el modo por defecto será ´AFNETWORKING_ALLOW_INVALID_SSL_CERTIFICATES´ y nuestra aplicación aceptará cualquier certificado del servidor. Esto es equivalente a no utilizar "https" (como si fuera "http").
