@@ -65,7 +65,7 @@ Hay que tener en cuenta que el generador de servicios desconoce si un resultado 
 
 En estas situaciones tenemos dos posibles cursos de acción. 
 
-1. Podemos invalidar directamente nosotros en el código desde donde hayamos hecho la llamada al servicio el resultado. Nos bastará con tener a mano el request con el que hemos hecho la petición, y invocar a `remove` en el objeto caché pasándoselo como parámetro.
+* Podemos invalidar directamente nosotros en el código desde donde hayamos hecho la llamada al servicio el resultado. Nos bastará con tener a mano el request con el que hemos hecho la petición, y invocar a `remove` en el objeto caché pasándoselo como parámetro.
 
 Ejemplo real:
 
@@ -93,9 +93,11 @@ new GetStopsFromStopTask(this).execute(request, new TaskListener<GetStopsFromSto
 }
 ```
 
-2. Podemos usar el hook `Object cacheHit(String logic, String method, Object request, Object response);` detectando las condiciones de error de un determinado servicio y devolviendo `null`. Por ejemplo, si en todos los servicios tenemos un campo `status` podemos obtener el método `getStatus()` usando introspección, llamándolo, y comprobando que el resultado es OK o no. En caso de que no lo fuera, devolvemos null y se acabó. 
+* Podemos usar el hook `Object cacheHit(String logic, String method, Object request, Object response);` detectando las condiciones de error de un determinado servicio y devolviendo `null`. Por ejemplo, si en todos los servicios tenemos un campo `status` podemos obtener el método `getStatus()` usando introspección, llamándolo, y comprobando que el resultado es OK o no. En caso de que no lo fuera, devolvemos null y se acabó. 
 
 #### Sistemas de caché disponibles
+
+
 
 #### Cómo implementar un sistema de caché custom
 
