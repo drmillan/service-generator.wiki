@@ -36,7 +36,28 @@ private EmtGEOLogic() {
 }
 ```
 
-Estas llamadas proporcionarían un cacheado en disco con validez de 1 día, que se guardaría en los directorios "stops_line" / "stops_from_stop" correspodientes, y que se trata de 
+Estas llamadas proporcionarían un cacheado en disco con validez de 1 día, que se guardaría en los directorios "stops_line" / "stops_from_stop" correspondientes, y que se trata de objetos DTO del generador de servicios (de ahí el marshaller que se le pasa). 
+
+Otro ejemplo, en este caso de cacheado en memoria:
+
+```java
+private NfcLogic() {
+  // Memory cache for the app logon authCode, 1 hour tops
+  setLogonAppWithWorkstationCache(
+    new LimitedAgeMemoryCache<LogonAppWithWorkstationRequestDTO, LogonAppWithWorkstationResponseDTO>(
+      new LruMemoryCache<LogonAppWithWorkstationRequestDTO, LogonAppWithWorkstationResponseDTO>(10),
+      Const.ONE_HOUR_IN_MILLIS
+    )
+  );
+
+  // Memory cache for the app list, 1 hour tops
+  setGetListAppsCache(    
+    new LruMemoryCache<GetListAppsRequestDTO, GetListAppsResponseDTO>(10)
+  );
+}
+```
+
+En este ejemplo, se guarda en un LruCache en memoria por tiempo máximo de 1 hora el resultado en el servicio LogonAppWithWorkstation. Además se guarda en una LruCache de 10 entradas máximo por tiempo ilimitado (hasta que el garbage collector diga lo contrario) el valor del servicio GetListApps.
 
 #### Invalidar un resultado
 
