@@ -1,4 +1,4 @@
-El generador de servicios cuenta con un sistema de cacheado basado en los objetos `request` que para valores iguales en todos sus campos, nos permite recuperar un objeto `response` almacenado con anterioridad en otra petición.
+El generador de servicios cuenta con un sistema de cacheado basado en los objetos `request` que para valores iguales en todos sus campos, nos permite recuperar un objeto `response` almacenado con anterioridad en otra petición. El cacheado se hace por método de servicios.
 
 Por defecto no hay ningún cacheado activo para ninguna llamada. Esto se tiene que configurar explícitamente para cuando se quiera utilizar. 
 
