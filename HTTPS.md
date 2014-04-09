@@ -15,7 +15,7 @@ return responseHttpClient;
 
 ### iOS
 
-Si definimos "CHECK_SSL_CERTIFICATE":
+Si definimos `CHECK_SSL_CERTIFICATE`:
 
 ```objective-c
 #define CHECK_SSL_CERTIFICATE 1
@@ -36,4 +36,4 @@ AFSecurityPolicy *securityPolicy = [[AFSecurityPolicy alloc] init];
 securityPolicy.SSLPinningMode = AFSSLPinningModeNone;
 ```
 
-En caso de que no esté definido ´CHECK_SSL_CERTIFICATE´, el modo por defecto será ´AFNETWORKING_ALLOW_INVALID_SSL_CERTIFICATES´ y nuestra aplicación aceptará cualquier certificado del servidor. Esto es equivalente a no utilizar "https" (como si fuera "http").
+En caso de que no esté definido `CHECK_SSL_CERTIFICATE`, el modo por defecto será `AFNETWORKING_ALLOW_INVALID_SSL_CERTIFICATES` y nuestra aplicación aceptará cualquier certificado del servidor. Esto es equivalente a no utilizar "https" (como si fuera "http").
