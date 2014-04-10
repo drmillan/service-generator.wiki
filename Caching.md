@@ -95,6 +95,18 @@ new GetStopsFromStopTask(this).execute(request, new TaskListener<GetStopsFromSto
 
 * Podemos usar el hook `Object cacheHit(String logic, String method, Object request, Object response);` detectando las condiciones de error de un determinado servicio y devolviendo `null`. Por ejemplo, si en todos los servicios tenemos un campo `status` podemos obtener el método `getStatus()` usando introspección, llamándolo, y comprobando que el resultado es OK o no. En caso de que no lo fuera, devolvemos null y se acabó. 
 
+```java
+public Object cacheHit(String logic, String method, Object request, Object response) {
+  try {
+    Method getSuccessMethod = response.getClass().getMethod("getSuccess");
+    Boolean successValue = (Boolean)getSuccessMethod.invoke(response);
+    if (!successValue) {
+      return null;
+    }
+  } catch (Exception ignored) { }
+  return response;
+}
+```
 #### Sistemas de caché disponibles
 
 ##### Memoria
