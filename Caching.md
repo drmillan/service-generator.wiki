@@ -98,9 +98,9 @@ new GetStopsFromStopTask(this).execute(request, new TaskListener<GetStopsFromSto
 ```java
 public Object cacheHit(String logic, String method, Object request, Object response) {
   try {
-    Method getSuccessMethod = response.getClass().getMethod("getSuccess");
-    Boolean successValue = (Boolean)getSuccessMethod.invoke(response);
-    if (!successValue) {
+    Method getStatusMethod = response.getClass().getMethod("getStatus");
+    String successValue = (String)getStatusMethod.invoke(response, String.class);
+    if (!"ok".equals(successValue)) {
       return null;
     }
   } catch (Exception ignored) { }
