@@ -67,7 +67,7 @@ DefaultHttpClient preprocessHttpClient(String logic,String method,DefaultHttpCli
 
 Este punto recibe un objeto DefaultHttpClient para que hagamos con él lo que queramos. Por defecto, el generador nos permite hacer llamadas seguras a servicios HTTPS bajo la política de aceptar todos los certificados.
 
-Podemos cambiar cómo se gestionan los certificados pasando aquí un nuevo DefaultHttpClient que sea más acorde a nuestras necesidades. Para más información, puedes visitar la sección sobre [HTTPS y certificados](https://github.com/mobivery/service-generator/wiki/HTTPS-y-certificados). 
+Podemos cambiar cómo se gestionan los certificados pasando aquí un nuevo DefaultHttpClient que sea más acorde a nuestras necesidades. Para más información, puedes visitar la sección sobre [HTTPS y certificados](https://github.com/mobivery/service-generator/wiki/HTTPS). 
 
 ```java
 void preExecute(String logic,String method,DefaultHttpClient client, HttpRequestBase request, CookieStore cookieStore, HttpContext context);
