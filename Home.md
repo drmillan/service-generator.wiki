@@ -6,10 +6,6 @@ Queremos hacer automático todo aquello referido al acceso a servicios REST que 
 
 Reducir nuestro tiempo de desarrollo en todas las operaciones repetitivas y monótonas que tengan que ver con el acceso a servicios REST en iOS y Android, y obtener beneficios con poco o ningún coste sobre los datos. 
 
-### Estado de la documentación
-
-La documentación está **en desarrollo** en este momento. Se ha completado todo salvo el apartado "Avanzado".
-
 ### Requisitos e instalación
 
 * Ruby 1.9.3 en adelante. Puedes consultar la versión instalada con `ruby -v`.
