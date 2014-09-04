@@ -1,6 +1,6 @@
 ### Versiones
 
-* **Android**: 5.0
+* **Android**: 6.0
 * **iOS**: 8.0
 
 ### Usando el generador
