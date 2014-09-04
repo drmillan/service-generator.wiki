@@ -2,6 +2,41 @@ Los Task son los encargados de la ejecución asíncrona de las llamadas de netwo
 
 ### Android
 
+#### Templates a partir del 6
+
+```java
+GetNodesLinesRequestDTO request = new GetNodesLinesRequestDTO();
+request.setNodes(stopId);
+GetNodesLinesTask.build().execute(request, new TaskListener<GetNodesLinesRequestDTO, GetNodesLinesResponseDTO>() {
+  @Override
+  public void onServiceResponse(GetNodesLinesRequestDTO request, GetNodesLinesResponseDTO response, ResponseInfo responseInfo) {
+    if (response != null) {
+      showData(response);
+    } else {
+      hideLoading();
+      Toast.makeText(StopDetailActivity.this, R.string.stop_detail_service_error, Toast.LENGTH_LONG).show();
+    }
+  }
+  
+  @Override
+  public void onServiceError(GetNodesLinesRequestDTO request, Exception ex) {
+    hideLoading();
+    Toast.makeText(StopDetailActivity.this, R.string.common_service_error, Toast.LENGTH_LONG).show();
+  }
+});
+```
+
+En Android tenemos la posibilidad también de pasar parámetros extra a las clases Task. Por ejemplo, tenemos un callback para controlar qué hacer antes de ejecutar el código en segundo plano y después, ideal para mostrar / ocultar una vista de carga. El interfaz en cuestión es `OnLoadingListener`.
+
+Existen clases por defecto con los casos típicos. Por ejemplo, si queremos mostrar/ocultar un control guardado en la variable `progressBar` podemos usar la llamada de esta manera (el TaskListener lo podríamos añadir también, claro):
+
+```java
+GetNodesLinesTask.build().loadingListener(new ShowHideLoading(progressBar)).execute(request);
+```
+
+Por supuesto, también te puedes implementar tu propia clase que implemente `OnLoadingListener` y usarla a placer.
+
+#### Templates legacy
 ```java
 GetNodesLinesRequestDTO request = new GetNodesLinesRequestDTO();
 request.setNodes(stopId);
