@@ -13,14 +13,12 @@ GetNodesLinesTask.build().execute(request, new TaskListener<GetNodesLinesRequest
     if (response != null) {
       showData(response);
     } else {
-      hideLoading();
       Toast.makeText(StopDetailActivity.this, R.string.stop_detail_service_error, Toast.LENGTH_LONG).show();
     }
   }
   
   @Override
   public void onServiceError(GetNodesLinesRequestDTO request, Exception ex) {
-    hideLoading();
     Toast.makeText(StopDetailActivity.this, R.string.common_service_error, Toast.LENGTH_LONG).show();
   }
 });
