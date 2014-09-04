@@ -2,7 +2,9 @@ Los Task son los encargados de la ejecución asíncrona de las llamadas de netwo
 
 ### Android
 
-#### Templates a partir del 6
+#### A partir de la versión 6 de la plantilla
+
+Los tasks ahora se pueden ejecutar desde un Fragment, Service, Activity... desde donde sea. Se han desacoplado de Activity.
 
 ```java
 GetNodesLinesRequestDTO request = new GetNodesLinesRequestDTO();
