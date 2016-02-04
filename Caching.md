@@ -155,7 +155,24 @@ Siendo T el tipo de datos del objeto request y Q el tipo de datos del objeto res
 
 ### iOS
 
-#### Asignar un cacheado a una llamada a servicios
+#### Nuevo sistema de cacheado
+
+Las llamadas a los servicios incluyen el parámetro opcional **"defaultCacheOptions"** que nos permitirá especificar el tipo de caché que queremos utilizar. Los tipos disponibles son:
+
+ * ServiceGeneratorCacheOptionNoCache: sin cacheado.
+ * ServiceGeneratorCacheOptionMemoryOnly: deshabilita caché en disco.
+ * ServiceGeneratorCacheOptionRefresh: si hay datos cacheados, el bloque de respuesta será llamados con la respuesta cacheada y luego con la respuesta final actualizada.
+
+Además, la respuesta del servicio nos devolverá el parámetro **"ServiceGeneratorCacheType cacheType"**, que indica si la respuesta estaba cacheada o no:
+
+ * ServiceGeneratorCacheTypeNone: la respuesta no estaba cacheada.
+ * ServiceGeneratorCacheTypeDisk: la respuesta estaba cacheada en disco.
+ * ServiceGeneratorCacheTypeMemory: la respuesta estaba cacheada en memoria;
+ * ServiceGeneratorCacheTypeUnknown: la respuesta estaba cacheada en un sistema desconocido.
+
+#### Antiguo sistema de cacheado
+
+##### Asignar un cacheado a una llamada a servicios
 
 Cada método de cada servicio tiene su propio objeto de caché. Si el método en cuestión se llamase, por ejemplo, "GetStopsFromStop" en el servicio "EmtGEO", tenemos una property `cacheGetStopsFromStop` con la que podemos interactuar.
 
@@ -183,7 +200,7 @@ Por ejemplo, para el caso anteriormente dado:
 }
 ```
 
-#### Invalidar un resultado
+##### Invalidar un resultado
 
 Hay que tener en cuenta que el generador de servicios desconoce si un resultado de un DTO es válido para nosotros o no (por ejemplo, si devolviese un DTO con el campo `"status": "fail"` y un mensaje de error), y puede ocurrir que estemos cacheando valores que realmente no nos valen.
 
@@ -193,29 +210,29 @@ En estas situaciones tenemos dos posibles cursos de acción.
 
 * Podemos usar el hook `- (id)preprocessCacheHitForRequest:(id)request withCachedResponse:(id)cachedResponse onService:(NSString *)serviceName onMethod:(NSString *)methodName;` detectando las condiciones de error de un determinado servicio y devolviendo `nil`. Por ejemplo, si en todos los servicios tenemos un campo `status` podemos obtener la propiedad `myDTO.status` usando introspección y comprobando que el resultado es OK o no. En caso de que no lo fuera, devolvemos nil y se acabó. 
 
-#### Sistemas de caché disponibles
+##### Sistemas de caché disponibles
 
-##### Memoria
+###### Memoria
 
-###### UnlimitedMemoryCache
+####### UnlimitedMemoryCache
 
 Se almacenan en memoria las respuestas hasta que el sistema operativo limpie los datos y esto desaparezca.
 
-###### LimitedAgeMemoryCache
+####### LimitedAgeMemoryCache
 
 Le pasamos como parámetro cualquiera de los otros sistemas de caché en memoria, y además añadimos el valor en segundos de validez que queramos darle a esos datos. Pasado ese tiempo, los valores almacenados serán marcados como inválidos.
 
-##### Disco
+###### Disco
 
-###### UnlimitedDiskCache
+####### UnlimitedDiskCache
 
 Se almacenan los datos serializados en el subdirectorio indicado en los parámetros, dentro de los directorios de la caché. Se guardan bajo el directorio Library.
 
-###### LimitedAgeDiskCache
+####### LimitedAgeDiskCache
 
 Usa internamente UnlimitedDiskCache, y le añade un tiempo de expiración a los datos indicado en segundos.
 
-#### Cómo implementar un sistema de caché custom
+##### Cómo implementar un sistema de caché custom
 
 Para implementar un cacheado custom, debemos crear una clase que implemente el protocolo `Cache.h`.
 
